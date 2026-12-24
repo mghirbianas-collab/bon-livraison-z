@@ -51,6 +51,9 @@ html.ios .topnav{height:calc(52px + env(safe-area-inset-top));padding-top:env(sa
 html.ios .page{padding:10px max(8px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
 html.ios .card{padding:10px}
 html.ios .pi input{width:58px}html.ios .pi input.pp{width:84px}
+#pad .modal{padding:14px}#pad h3{font-size:14px}#pad_v{font-size:32px;font-weight:700;text-align:center;background:#f0f2f5;border-radius:10px;padding:8px;margin-bottom:8px}
+#pad_k{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#pad_k button{font-size:22px;padding:11px;border:0;border-radius:10px;background:#eef1f4;color:#1e2d3d;touch-action:manipulation}
+#pad .mf .btn{flex:1;padding:13px;font-size:16px}
 #sc.ios .modal{max-height:92vh;max-height:92dvh;padding:12px}
 #sc.ios #qr{height:36vh;height:36dvh;min-height:170px;max-height:340px}
 #sc.ios video{width:100%;height:100%;object-fit:cover;display:block}
@@ -117,6 +120,7 @@ html.ios .pi input{width:58px}html.ios .pi input.pp{width:84px}
 <div id="sc" class="overlay" style="z-index:600" hidden><div class="modal"><h3>Scanner un code</h3><div id="qr" style="width:100%;position:relative;overflow:hidden;border-radius:10px;background:#000;min-height:120px"></div>
 <input type="file" id="shot" accept="image/*" capture="environment" hidden><div class="bar" style="margin:8px 0 0"><button class="btn g" id="shotb" data-act="shot" hidden>📸 Prendre une photo</button><button class="btn s" id="torch" data-act="torch" hidden>🔦 Flash</button><button class="btn s" id="camsw" data-act="camsw" hidden>🔄 Caméra</button><input type="range" id="zoom" hidden style="flex:1;min-width:120px" title="Zoom"></div>
 <p class="mut">Placez le code dans le cadre : la lecture est automatique.</p><p class="mut" id="scn"></p><div class="mf"><button class="btn s" data-act="scanx">Fermer</button></div></div></div>
+<div id="pad" class="overlay" style="z-index:650" hidden><div class="modal" style="max-width:340px"><h3 id="pad_t"></h3><div id="pad_v"></div><div id="pad_k"></div><div class="mf"><button class="btn s" data-act="padx">Annuler</button><button class="btn g" data-act="padok">OK</button></div></div></div>
 <div id="tk"></div>
 
 <script>
@@ -174,7 +178,7 @@ async function start(u){
   me=data||await IDB.get('me').catch(()=>null)||{id:u.id,nom:u.email,role:'user'};if(data){IDB.set('me',me).catch(()=>{});IDB.set('user',{id:u.id,email:u.email}).catch(()=>{})}
   QUEUE=(await IDB.get('queue').catch(()=>null))||[];
   $('login').hidden=true;$('app').hidden=false;document.body.classList.toggle('admin',isAdmin());
-  $('who').textContent=me.nom+(isAdmin()?' · admin':' · utilisateur')+' · v12';btRestore();go('cmd');cart();await loadAll()}
+  $('who').textContent=me.nom+(isAdmin()?' · admin':' · utilisateur')+' · v13';btRestore();go('cmd');cart();await loadAll()}
 (async()=>{let r={};try{r=await sb.auth.getSession()}catch(e){r={error:e}}
   if(r.data?.session)return start(r.data.session.user);
   const u=await IDB.get('user').catch(()=>null);if(u&&(!navigator.onLine||isNet(r.error)))start(u)})();
@@ -224,7 +228,7 @@ function cart(){
   $('vbtn').textContent=editId?'💾 Enregistrer la modification':'✅ Valider et imprimer le ticket';
   $('eb').hidden=!editId;if(editId)$('et').textContent='✏️ Modification du '+bls.find(b=>b.id===editId)?.numero}
 function addLine(a){const p=panier.find(x=>x.id===a.id);if(p)p.qte++;else panier.unshift({id:a.id,reference:a.reference||'',designation:a.designation,prix:Number(a.prix_vente),pa:Number(a.prix_achat),qte:1});cart();qtyFocus(()=>document.querySelector('[data-q="'+panier.findIndex(x=>x.id===a.id)+'"]'))}
-function qtyFocus(find){const f=()=>{const el=find();if(!el)return;el.focus();el.select();if(IOS)el.scrollIntoView({block:'center'})};if(IOS)f();else setTimeout(f,60)}
+function qtyFocus(find){if(IOS&&camScan)return padOpen(find);const f=()=>{const el=find();if(!el)return;el.focus();el.select();if(IOS)el.scrollIntoView({block:'center'})};if(IOS)f();else setTimeout(f,60)}
 function pickA(d){$('aq').value='';$('dda').hidden=true;addLine(articles.find(x=>x.id===d.id))}
 function reset(){panier=[];editId=null;old={};$('cl').value='';$('mp').value='especes';$('notes').value='';cinfo();cart()}
 async function valider(){
@@ -382,7 +386,7 @@ function camTools(){const t=camTrack(),c=t?.getCapabilities?.()||{},T=$('torch')
   try{if(c.focusMode?.includes?.('continuous'))t.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{})}catch{}}
 async function torch(){const t=camTrack();if(!t)return;const on=$('torch').dataset.on!=='1';
   try{await t.applyConstraints({advanced:[{torch:on}]});$('torch').dataset.on=on?'1':'';$('torch').textContent=on?'🔦 Flash : activé':'🔦 Flash';$('torch').classList.toggle('g',on)}catch{toast('Flash indisponible sur cet appareil',1)}}
-function qrStop(){$('sc').hidden=true;if(NS){NS.stream.getTracks().forEach(t=>t.stop());NS=null;$('qr').innerHTML=''}
+function qrStop(){$('sc').hidden=true;if(NS){if(IOS)camPark(NS.stream);else NS.stream.getTracks().forEach(t=>t.stop());NS=null;$('qr').innerHTML=''}
   if(QR){const q=QR;QR=null;q.stop().then(()=>q.clear()).catch(()=>{})}$('torch').hidden=true;$('zoom').hidden=true;$('camsw').hidden=true}
 async function scanNative(d,fmts){const det=new BarcodeDetector({formats:fmts});
   const stream=await openCam();
@@ -407,14 +411,30 @@ let ZX=null,scanSeq=0;
 function zxLoad(){return ZX||(ZX=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='zxing-ios.js';
   s.onload=()=>{const Z=window.BarcodeDetectionAPI;Z.prepareZXingModule({overrides:{locateFile:(f,pre)=>f.endsWith('.wasm')?new URL('zxing_reader.wasm',location.href).href:pre+f}});ok(new Z.BarcodeDetector({formats:SCAN_FMT}))};
   s.onerror=()=>{ZX=null;s.remove();ko(new Error('moteur de lecture non chargé'))};document.head.append(s)}))}
-function scanDone(c,d){qrStop();beep();onScan(c,d.t)}
+function scanDone(c,d){qrStop();beep();camScan=true;try{onScan(c,d.t)}finally{camScan=false}}
+// Après un scan, Safari refuse d'ouvrir son clavier : on affiche notre propre pavé numérique
+let camScan=false,PAD=null;
+$('pad_k').innerHTML=['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(k=>`<button type="button" data-act="padk" data-k="${k}">${k}</button>`).join('');
+function padOpen(find){const el=find();if(!el)return;PAD={find,v:String(el.value).replace('.',','),fresh:true};
+  $('pad_t').textContent='Quantité : '+el.closest('.pi').querySelector('.pn b').textContent;$('pad_v').textContent=PAD.v;document.activeElement?.blur?.();$('pad').hidden=false}
+function padKey(d){if(!PAD)return;const k=d.k;let v=PAD.fresh&&k!=='⌫'?'':PAD.v;PAD.fresh=false;
+  if(k==='⌫')v=v.slice(0,-1);else if(k===','){if(!v.includes(','))v=(v||'0')+','}else if(v.length<8)v=v==='0'?k:v+k;
+  PAD.v=v;$('pad_v').textContent=v||'0'}
+function padClose(ok){const P=PAD;PAD=null;$('pad').hidden=true;if(!ok||!P||P.v==='')return;const el=P.find();if(el){el.value=P.v;el.dispatchEvent(new Event('change',{bubbles:true}))}}
+// Caméra gardée en veille entre deux scans, pour éviter que l'iPhone redemande l'autorisation
+let KEEP=null,keepT=0;
+function camRelease(){clearTimeout(keepT);KEEP?.getTracks().forEach(t=>t.stop());KEEP=null}
+function camPark(st){camRelease();KEEP=st;st.getVideoTracks()[0]?.applyConstraints({advanced:[{torch:false}]}).catch(()=>{});st.getTracks().forEach(t=>t.enabled=false);keepT=setTimeout(camRelease,180000)}
+function camReuse(id){const st=KEEP,t=st?.getVideoTracks()[0];if(!t||t.readyState!=='live'||(id&&t.getSettings().deviceId!==id)){camRelease();return null}
+  clearTimeout(keepT);KEEP=null;st.getTracks().forEach(x=>x.enabled=true);return st}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)camRelease()});
 async function scanIOS(d){const seq=++scanSeq,stale=()=>seq!==scanSeq||$('sc').hidden;
   $('shotb').hidden=false;$('scn').textContent='Tenez l’iPhone à 15–25 cm du code. Si la lecture échoue, utilisez « Prendre une photo ».';
   let det;try{det=await zxLoad()}catch{if(!stale())scanLib(d);return}
   if(stale())return;
   const gum=v=>navigator.mediaDevices.getUserMedia({video:{...v,width:{ideal:1920},height:{ideal:1080}},audio:false}),back={facingMode:{ideal:'environment'}};
   let saved=null,stream;try{saved=localStorage.cam}catch{}
-  try{stream=await (saved?gum({deviceId:{exact:saved}}).catch(()=>gum(back)):gum(back));
+  try{stream=camReuse(saved)||await (saved?gum({deviceId:{exact:saved}}).catch(()=>gum(back)):gum(back));
     CAMS=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='videoinput').map(x=>({id:x.deviceId,label:x.label||''}))}
   catch(e){stream?.getTracks().forEach(t=>t.stop());if(!stale())toast('Caméra indisponible : autorisez la caméra, ou utilisez « Prendre une photo »',1);return}
   if(stale()){stream.getTracks().forEach(t=>t.stop());return}
@@ -443,7 +463,7 @@ $('shot').onchange=()=>{const f=$('shot').files[0];$('shot').value='';if(f)shotR
 if(IOS&&navigator.serviceWorker)navigator.serviceWorker.ready.then(()=>{fetch('zxing-ios.js').catch(()=>{});fetch('zxing_reader.wasm').catch(()=>{})});
 
 async function scan(d){SCAN_D=d;$('sc').hidden=false;$('scn').textContent='';$('qr').innerHTML='';lastRead={c:'',n:0};
-  if(IOS){$('sc').classList.add('ios');if(NS){NS.stream.getTracks().forEach(t=>t.stop());NS=null}return scanIOS(d)}
+  if(IOS){$('sc').classList.add('ios');if(NS){camPark(NS.stream);NS=null}return scanIOS(d)}
   if('BarcodeDetector' in window){try{const sup=await BarcodeDetector.getSupportedFormats(),f=SCAN_FMT.filter(x=>sup.includes(x));if(f.length)return await scanNative(d,f)}
     catch(e){if(/NotAllowed|Permission|NotFound|NotReadable/i.test((e?.name||'')+(e?.message||''))){qrStop();return toast('Caméra indisponible : '+(e.message||e.name)+' (autorisation caméra et HTTPS requis)',1)}
       if(NS){NS.stream.getTracks().forEach(t=>t.stop());NS=null}$('qr').innerHTML=''}}
@@ -671,7 +691,7 @@ const A={logout:async()=>{if(QUEUE.length&&!confirm(QUEUE.length+' opération(s)
   edit:d=>formModal(articles.find(x=>x.id===d.id)),add:()=>formModal(),del:d=>del(d.id),
   addC:()=>cliModal(),jp,jx,jf,jt:()=>jtick(),jc,btpair,scan,scanx:()=>qrStop(),torch,camsw,raz:razStock,setsave:setSave,settest:setTest,rel:relOpen,rp:relRange,rpdf:()=>relPdf().save(relFile(relData())),rsend:relSend,rws:relWA,rwp:relShare,rtk:()=>relTick(),spick:d=>{stkPick(articles.find(x=>x.id===d.id));$('sq').value='';$('ddq').hidden=true;if(!IOS)$('sq').focus()},gostk:()=>go('stk'),send:sendBL,sw:sendWA,sm:sendMail,sp:sendPdf,svalid:stkValid,sinc:d=>{SL[d.i].qte++;stkRender()},sdec:d=>{SL[d.i].qte=Math.max(0,SL[d.i].qte-1);stkRender()},srm:d=>{SL.splice(d.i,1);stkRender()},cdebt:()=>{debtOnly=!debtOnly;renderCli()},xl:d=>exportXlsx(d.t),bak:backup,rest:()=>$('fr').click(),imp:d=>{$('fi').dataset.t=d.t;$('fi').click()},
   delAll:async d=>{if(!confirm('Supprimer TOUS les '+d.t+' ? Cette action est définitive.'))return;const {error}=await sb.from(d.t).delete().not('id','is',null);if(error)return toast(error.message,1);toast('Supprimé');loadAll()},editC:d=>cliModal(clients.find(x=>x.id===d.id)),reg:d=>regModal(clients.find(x=>x.id===d.id)),delC:d=>delC(d.id),
-  tick:d=>tick(bls.find(c=>c.id===d.id)),editBL,delBL,pg:pgGo,hp:histRange,shot:()=>$('shot').click(),kbhelp:()=>kbHelp(),delAllBL};
+  tick:d=>tick(bls.find(c=>c.id===d.id)),editBL,delBL,pg:pgGo,hp:histRange,shot:()=>$('shot').click(),kbhelp:()=>kbHelp(),delAllBL,padk:padKey,padok:()=>padClose(true),padx:()=>padClose(false)};
 document.addEventListener('click',e=>{if(!e.target.closest('.dd-wrap')){$('dda').hidden=true;$('ddq').hidden=true}
   const t=e.target.closest('[data-go],[data-act]');if(!t)return;if(t.dataset.go)return go(t.dataset.go);A[t.dataset.act]?.(t.dataset)});
 document.addEventListener('change',async e=>{const t=e.target;
