@@ -39,6 +39,14 @@ input,textarea,select{width:100%;padding:8px 10px;border:1.5px solid #e0e5ea;bor
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}.kp div{background:#f8f9fa;border-radius:8px;padding:8px 10px;font-size:11px;color:#89a}.kp b{display:block;font-size:15px;color:#1e2d3d}
 .bar label{font-size:12px;display:flex;align-items:center;gap:4px}
 #tk{display:none}
+.pg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-top:10px;font-size:12px;color:#567}.pg select{width:auto;padding:4px 6px}.pg span{white-space:nowrap}
+.di.sel{background:#d1fae5}
+#kbh{display:none}@media (pointer:fine){#kbh{display:inline-block}}
+#sc.ios .modal{max-height:92vh;max-height:92dvh;padding:12px}
+#sc.ios #qr{height:36vh;height:36dvh;min-height:170px;max-height:340px}
+#sc.ios video{width:100%;height:100%;object-fit:cover;display:block}
+#sc.ios .mf{position:sticky;bottom:-12px;background:#fff;margin:6px -12px -12px;padding:10px 12px}
+#sc.ios .mf .btn{flex:1;padding:12px}
 @media print{@page{size:80mm auto;margin:0}body>*:not(#tk){display:none!important}body{background:#fff}
 #tk{display:block;width:100%;box-sizing:border-box;margin:0;padding:3mm 2mm;font:14px/1.35 monospace;color:#000}
 #tk h2{font-size:14px;text-align:center}#tk .c{text-align:center}#tk .r{display:flex;justify-content:space-between;gap:6px}#tk .t{font-size:15px;font-weight:700}#tk hr{border:0;border-top:1px dashed #000;margin:4px 0}}
@@ -52,7 +60,7 @@ input,textarea,select{width:100%;padding:8px 10px;border:1.5px solid #e0e5ea;bor
 <div id="app" hidden>
 <div class="topnav"><b>🧾 BL</b>
 <button class="nb" data-go="cmd">➕ Vente</button><button class="nb" data-go="hist">📋 BL</button><button class="nb" data-go="art">📦 Articles</button><button class="nb" data-go="cli">👥 Clients</button><button class="nb" data-go="jr">📒 Journal</button><button class="nb adm" data-go="stk">📲 Stock</button><button class="nb adm" data-go="usr">⚙️ Admin</button>
-<span id="who"></span><button class="nb" id="inst" data-act="install" hidden>📲 Installer</button><button class="nb" id="net" data-act="sync" title="État du réseau — toucher pour synchroniser">🟢 En ligne</button><button class="nb" id="btb" data-act="btpair" title="Connecter l'imprimante Bluetooth">🖨️</button><button class="nb" data-act="refresh">🔄</button><button class="nb" data-act="logout">Quitter</button></div>
+<span id="who"></span><button class="nb" id="inst" data-act="install" hidden>📲 Installer</button><button class="nb" id="net" data-act="sync" title="État du réseau — toucher pour synchroniser">🟢 En ligne</button><button class="nb" id="btb" data-act="btpair" title="Connecter l'imprimante Bluetooth">🖨️</button><button class="nb" id="kbh" data-act="kbhelp" title="Raccourcis clavier (?)">⌨️</button><button class="nb" data-act="refresh">🔄</button><button class="nb" data-act="logout">Quitter</button></div>
 
 <div id="p_cmd" class="page">
 <div id="eb" class="card" hidden style="background:#fef3c7"><div class="bar" style="margin:0"><h3 id="et"></h3><button class="btn s sm" data-act="cancel">Annuler la modification</button></div></div>
@@ -64,7 +72,10 @@ input,textarea,select{width:100%;padding:8px 10px;border:1.5px solid #e0e5ea;bor
 <div class="adm mut" id="mg"></div>
 <button id="vbtn" class="btn g" style="width:100%;margin-top:10px;padding:13px" data-act="valider" disabled></button></div>
 
-<div id="p_hist" class="page"><div class="card"><div class="bar"><h3>📋 Bons de livraison</h3><input id="hs" placeholder="🔍 N°, client, vendeur…" style="width:200px"><select id="tsz" style="width:auto" title="Taille du texte du ticket"><option value="12">Ticket : texte petit</option><option value="14">Ticket : texte normal</option><option value="16">Ticket : texte grand</option><option value="18">Ticket : texte très grand</option></select><select id="pw" style="width:auto" title="Largeur du ticket (Bluetooth direct et RawBT)"><option value="48">Largeur : 48 car. (80 mm)</option><option value="42">Largeur : 42 car.</option><option value="32">Largeur : 32 car. (58 mm)</option></select><select id="pm" style="width:auto" title="Mode d'impression"><option value="web">Impression : navigateur</option><option value="rawbt">Impression : RawBT (ESC/POS)</option></select></div><div id="hist"></div></div></div>
+<div id="p_hist" class="page"><div class="card"><div class="bar"><h3>📋 Bons de livraison</h3><input id="hs" placeholder="🔍 N°, client, vendeur…" style="width:200px"><select id="tsz" style="width:auto" title="Taille du texte du ticket"><option value="12">Ticket : texte petit</option><option value="14">Ticket : texte normal</option><option value="16">Ticket : texte grand</option><option value="18">Ticket : texte très grand</option></select><select id="pw" style="width:auto" title="Largeur du ticket (Bluetooth direct et RawBT)"><option value="48">Largeur : 48 car. (80 mm)</option><option value="42">Largeur : 42 car.</option><option value="32">Largeur : 32 car. (58 mm)</option></select><select id="pm" style="width:auto" title="Mode d'impression"><option value="web">Impression : navigateur</option><option value="rawbt">Impression : RawBT (ESC/POS)</option></select></div>
+<div class="bar"><label>Du <input type="date" id="hd1" style="width:150px"></label><label>Au <input type="date" id="hd2" style="width:150px"></label>
+<button class="btn s sm" data-act="hp" data-d="all">Tout</button><button class="btn s sm" data-act="hp" data-d="0">Aujourd'hui</button><button class="btn s sm" data-act="hp" data-d="7">7 jours</button><button class="btn s sm" data-act="hp" data-d="m">Ce mois</button></div>
+<div id="hsum" class="mut" style="padding:0 0 8px"></div><div id="hist"></div></div></div>
 
 <div id="p_art" class="page"><div class="card"><div class="bar"><h3>📦 Articles <small id="ac"></small></h3><input id="as" placeholder="🔍 Réf. ou désignation…" style="width:200px"><button class="btn s sm" data-act="scan" data-t="as" title="Scanner un code">📷</button>
 <button class="btn s sm adm" data-act="gostk">📲 Entrée de stock</button><button class="btn s sm" data-act="xl" data-t="articles">📤 Excel</button><button class="btn s sm adm" data-act="imp" data-t="articles">📥 Importer</button><button class="btn g sm adm" data-act="add">➕ Nouveau</button></div><div id="art"></div><div class="adm" style="margin-top:12px"><button class="btn r sm" data-act="delAll" data-t="articles">🗑️ Supprimer tous les articles</button></div></div></div>
@@ -95,7 +106,7 @@ input,textarea,select{width:100%;padding:8px 10px;border:1.5px solid #e0e5ea;bor
 
 <div id="ov" class="overlay" hidden><div class="modal"><h3 id="mt"></h3><div id="mb"></div><div class="mf"><button class="btn s" data-act="close">Annuler</button><button class="btn g" id="mok">Valider</button></div></div></div>
 <div id="sc" class="overlay" style="z-index:600" hidden><div class="modal"><h3>Scanner un code</h3><div id="qr" style="width:100%;position:relative;overflow:hidden;border-radius:10px;background:#000;min-height:120px"></div>
-<div class="bar" style="margin:8px 0 0"><button class="btn s" id="torch" data-act="torch" hidden>🔦 Flash</button><button class="btn s" id="camsw" data-act="camsw" hidden>🔄 Caméra</button><input type="range" id="zoom" hidden style="flex:1;min-width:120px" title="Zoom"></div>
+<input type="file" id="shot" accept="image/*" capture="environment" hidden><div class="bar" style="margin:8px 0 0"><button class="btn g" id="shotb" data-act="shot" hidden>📸 Prendre une photo</button><button class="btn s" id="torch" data-act="torch" hidden>🔦 Flash</button><button class="btn s" id="camsw" data-act="camsw" hidden>🔄 Caméra</button><input type="range" id="zoom" hidden style="flex:1;min-width:120px" title="Zoom"></div>
 <p class="mut">Placez le code dans le cadre : la lecture est automatique.</p><p class="mut" id="scn"></p><div class="mf"><button class="btn s" data-act="scanx">Fermer</button></div></div></div>
 <div id="tk"></div>
 
@@ -152,7 +163,7 @@ async function start(u){
   me=data||await IDB.get('me').catch(()=>null)||{id:u.id,nom:u.email,role:'user'};if(data){IDB.set('me',me).catch(()=>{});IDB.set('user',{id:u.id,email:u.email}).catch(()=>{})}
   QUEUE=(await IDB.get('queue').catch(()=>null))||[];
   $('login').hidden=true;$('app').hidden=false;document.body.classList.toggle('admin',isAdmin());
-  $('who').textContent=me.nom+(isAdmin()?' · admin':' · utilisateur')+' · v10';btRestore();go('cmd');cart();await loadAll()}
+  $('who').textContent=me.nom+(isAdmin()?' · admin':' · utilisateur')+' · v11';btRestore();go('cmd');cart();await loadAll()}
 (async()=>{let r={};try{r=await sb.auth.getSession()}catch(e){r={error:e}}
   if(r.data?.session)return start(r.data.session.user);
   const u=await IDB.get('user').catch(()=>null);if(u&&(!navigator.onLine||isNet(r.error)))start(u)})();
@@ -162,7 +173,7 @@ async function all(t,o){let r=[],i=0;for(;;){const d=await rd(sb.from(t).select(
 async function loadAll(){
   if(QUEUE.length&&navigator.onLine)await syncQueue();
   if(QUEUE.length){await loadLocal();NET=false}
-  else{try{[articles,clients,bls]=await Promise.all([all('articles','designation'),all('clients_solde','nom'),rd(sb.from('bl').select('*').order('created_at',{ascending:false}).limit(300))]);NET=true;sortNew(articles);sortNew(clients);await loadSettings();saveLocal()}
+  else{try{[articles,clients,bls]=await Promise.all([all('articles','designation'),all('clients_solde','nom'),all('bl','created_at')]);NET=true;sortNew(articles);sortNew(clients);sortNew(bls);await loadSettings();saveLocal()}
     catch(e){NET=false;const ok=await loadLocal();toast(isNet(e)?(ok?'Mode hors ligne : données locales':'Hors ligne : aucune donnée locale (connectez-vous une première fois avec internet)'):'Chargement impossible : '+e.message,!ok||!isNet(e))}}
   netUI();render()}
 function render(){renderHist();renderArt();renderCli();cinfo();cart()}
@@ -172,11 +183,23 @@ async function loadUsers(){try{const u=await rd(sb.from('profiles').select('*').
 function go(p){if(p==='usr'){loadUsers();setFill()}if(p==='jr')loadJournal();if(p==='stk'){stkRender();setTimeout(()=>$('sq')?.focus(),80)}document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p_'+p));document.querySelectorAll('.nb[data-go]').forEach(x=>x.classList.toggle('on',x.dataset.go===p))}
 const stk=a=>`<span class="${a.stock<=0?'neg':''}">${r3(a.stock)}</span>`;
 
+// ── Pagination ──
+const PG={hist:1,art:1,cli:1},PSZ=[10,25,50,100,200];
+const psize=k=>{try{return +localStorage['pg_'+k]||25}catch{return 25}};
+function paginate(k,l){const n=psize(k),max=Math.max(1,Math.ceil(l.length/n)),p=PG[k]=Math.min(Math.max(1,PG[k]),max),from=(p-1)*n,
+  b=(d,t,off)=>`<button class="btn s sm" data-act="pg" data-k="${k}" data-d="${d}" ${off?'disabled':''}>${t}</button>`;
+  return {rows:l.slice(from,from+n),nav:l.length?`<div class="pg"><label>Par page <select data-ps="${k}">${PSZ.map(x=>`<option ${x===n?'selected':''}>${x}</option>`).join('')}</select></label><span>${from+1}–${Math.min(from+n,l.length)} sur ${l.length}</span><span>${b('first','⏮',p===1)} ${b('prev','◀',p===1)} Page ${p}/${max} ${b('next','▶',p===max)} ${b('last','⏭',p===max)}</span></div>`:''}}
+const RENDER={hist:()=>renderHist(),art:()=>renderArt(),cli:()=>renderCli()};
+function pgGo(d){const k=d.k;PG[k]=d.d==='first'?1:d.d==='last'?1e9:PG[k]+(d.d==='next'?1:-1);RENDER[k]()}
+
 function renderArt(){const l=articles.filter(a=>match((a.reference||'')+' '+a.designation,$('as').value));$('ac').textContent=`(${articles.length})`;
-  $('art').innerHTML=table(['Réf.','Désignation','*Achat','Vente','*Marge','Stock','#'],l.slice(0,100).map(a=>{const m=a.prix_vente-a.prix_achat;
-    return `<tr><td class="mono">${esc(a.reference)}</td><td><b>${esc(a.designation)}</b></td><td class="adm nw">${fmt(a.prix_achat)}</td><td class="pr">${fmt(a.prix_vente)}</td><td class="adm nw">${fmt(m)}${a.prix_achat>0?` (${Math.round(m/a.prix_achat*100)}%)`:''}</td><td>${stk(a)}</td><td class="adm nw"><button class="btn s sm" data-act="edit" data-id="${a.id}">✏️</button> <button class="btn r sm" data-act="del" data-id="${a.id}">🗑️</button></td></tr>`}))+(l.length>100?`<p class="mut">100 premiers résultats sur ${l.length} — affinez la recherche.</p>`:'')}
-function renderHist(){const l=bls.filter(c=>match(c.numero+' '+(c.client||'')+' '+(c.vendeur||''),$('hs').value));
-  $('hist').innerHTML=table(['N°','Client','Vendeur','Date','Total','Paiement','*Marge',''],l.slice(0,150).map(c=>`<tr><td><b>${esc(c.numero)}</b>${c.pending?' ⏳':''}</td><td>${esc(c.client)||'<small>comptoir</small>'}</td><td>${esc(c.vendeur)}</td><td>${dt(c.created_at)}</td><td class="pr">${fmt(c.total)}</td><td class="nw">${MP[c.mode_paiement]||''}</td><td class="adm nw">${fmt(c.marge)}</td><td class="nw"><button class="btn s sm" data-act="tick" data-id="${c.id}">🖨️</button> <button class="btn s sm" data-act="send" data-id="${c.id}">📤</button> <button class="btn s sm adm" data-act="editBL" data-id="${c.id}">✏️</button> <button class="btn r sm adm" data-act="delBL" data-id="${c.id}">🗑️</button></td></tr>`))}
+  const P=paginate('art',l);$('art').innerHTML=table(['Réf.','Désignation','*Achat','Vente','*Marge','Stock','#'],P.rows.map(a=>{const m=a.prix_vente-a.prix_achat;
+    return `<tr><td class="mono">${esc(a.reference)}</td><td><b>${esc(a.designation)}</b></td><td class="adm nw">${fmt(a.prix_achat)}</td><td class="pr">${fmt(a.prix_vente)}</td><td class="adm nw">${fmt(m)}${a.prix_achat>0?` (${Math.round(m/a.prix_achat*100)}%)`:''}</td><td>${stk(a)}</td><td class="adm nw"><button class="btn s sm" data-act="edit" data-id="${a.id}">✏️</button> <button class="btn r sm" data-act="del" data-id="${a.id}">🗑️</button></td></tr>`}))+P.nav}
+function renderHist(){const f=$('hd1').value,t=$('hd2').value,l=bls.filter(c=>{if(f||t){const d=ymd(new Date(c.created_at));if((f&&d<f)||(t&&d>t))return false}return match(c.numero+' '+(c.client||'')+' '+(c.vendeur||''),$('hs').value)});
+  $('hsum').textContent=l.length+' BL · total : '+fmt(S(l,c=>c.total));const P=paginate('hist',l);
+  $('hist').innerHTML=table(['N°','Client','Vendeur','Date','Total','Paiement','*Marge',''],P.rows.map(c=>`<tr><td><b>${esc(c.numero)}</b>${c.pending?' ⏳':''}</td><td>${esc(c.client)||'<small>comptoir</small>'}</td><td>${esc(c.vendeur)}</td><td>${dt(c.created_at)}</td><td class="pr">${fmt(c.total)}</td><td class="nw">${MP[c.mode_paiement]||''}</td><td class="adm nw">${fmt(c.marge)}</td><td class="nw"><button class="btn s sm" data-act="tick" data-id="${c.id}">🖨️</button> <button class="btn s sm" data-act="send" data-id="${c.id}">📤</button> <button class="btn s sm adm" data-act="editBL" data-id="${c.id}">✏️</button> <button class="btn r sm adm" data-act="delBL" data-id="${c.id}">🗑️</button></td></tr>`))+P.nav}
+function histRange(d){const n=new Date(),a=$('hd1'),b=$('hd2');if(d.d==='all')a.value=b.value='';
+  else{b.value=ymd(n);a.value=d.d==='m'?ymd(new Date(n.getFullYear(),n.getMonth(),1)):d.d==='7'?ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()-6)):ymd(n)}PG.hist=1;renderHist()}
 
 // ── Vente (BL) ──
 function dd(){const l=articles.filter(x=>match((x.reference||'')+' '+x.designation,$('aq').value)).slice(0,40);
@@ -366,7 +389,49 @@ async function scanLib(d){if(!window.Html5Qrcode){qrStop();return toast("Scanner
   go({fps:15,disableFlip:true,qrbox:(w,h)=>({width:Math.floor(w*0.88),height:Math.floor(Math.min(h,w)*0.55)}),experimentalFeatures:{useBarCodeDetectorIfSupported:true},videoConstraints:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}})
     .catch(()=>QR?go({fps:10,qrbox:{width:250,height:170}}):null).then(()=>setTimeout(camTools,500))
     .catch(e=>{qrStop();toast('Caméra indisponible : '+(e?.message||e)+' (HTTPS et autorisation caméra requis)',1)})}
+// ── iPhone / iPad uniquement : moteur ZXing-C++ (Safari n'a pas de lecteur de codes-barres intégré) ──
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let ZX=null,scanSeq=0;
+function zxLoad(){return ZX||(ZX=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='zxing-ios.js';
+  s.onload=()=>{const Z=window.BarcodeDetectionAPI;Z.prepareZXingModule({overrides:{locateFile:(f,pre)=>f.endsWith('.wasm')?new URL('zxing_reader.wasm',location.href).href:pre+f}});ok(new Z.BarcodeDetector({formats:SCAN_FMT}))};
+  s.onerror=()=>{ZX=null;s.remove();ko(new Error('moteur de lecture non chargé'))};document.head.append(s)}))}
+function scanDone(c,d){qrStop();beep();onScan(c,d.t)}
+async function scanIOS(d){const seq=++scanSeq,stale=()=>seq!==scanSeq||$('sc').hidden;
+  $('shotb').hidden=false;$('scn').textContent='Tenez l’iPhone à 15–25 cm du code. Si la lecture échoue, utilisez « Prendre une photo ».';
+  let det;try{det=await zxLoad()}catch{if(!stale())scanLib(d);return}
+  if(stale())return;
+  const gum=v=>navigator.mediaDevices.getUserMedia({video:{...v,width:{ideal:1920},height:{ideal:1080}},audio:false}),back={facingMode:{ideal:'environment'}};
+  let saved=null,stream;try{saved=localStorage.cam}catch{}
+  try{stream=await (saved?gum({deviceId:{exact:saved}}).catch(()=>gum(back)):gum(back));
+    CAMS=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='videoinput').map(x=>({id:x.deviceId,label:x.label||''}))}
+  catch(e){stream?.getTracks().forEach(t=>t.stop());if(!stale())toast('Caméra indisponible : autorisez la caméra, ou utilisez « Prendre une photo »',1);return}
+  if(stale()){stream.getTracks().forEach(t=>t.stop());return}
+  const v=document.createElement('video');v.setAttribute('playsinline','');v.muted=true;v.autoplay=true;v.srcObject=stream;
+  const g=document.createElement('div');g.style.cssText='position:absolute;inset:22% 7%;border:2px solid #2ecc71;border-radius:8px;pointer-events:none;box-shadow:0 0 0 999px #0005';
+  $('qr').innerHTML='';$('qr').append(v,g);NS={stream,v};await v.play().catch(()=>{});
+  camTools();const z=camTrack()?.getCapabilities?.().zoom;
+  if(z){let w=2;try{w=+localStorage.zoomios||2}catch{}w=Math.min(z.max,Math.max(z.min,w));$('zoom').value=w;camTrack().applyConstraints({advanced:[{zoom:w}]}).catch(()=>{})}
+  const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+  const loop=async()=>{if(!NS||NS.v!==v)return;
+    try{const vw=v.videoWidth,vh=v.videoHeight,box=$('qr');
+      if(v.readyState>=2&&vw){// on n'analyse que la partie visible à l'écran
+        const k=Math.max(box.clientWidth/vw,box.clientHeight/vh),sw=Math.min(vw,box.clientWidth/k),sh=Math.min(vh,box.clientHeight/k),r=Math.min(1,1600/sw);
+        cv.width=Math.round(sw*r);cv.height=Math.round(sh*r);cx.drawImage(v,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,cv.width,cv.height);
+        const found=await det.detect(cv);if(!NS||NS.v!==v)return;
+        for(const x of found)if(accept(x.rawValue,x.format))return scanDone(x.rawValue,d)}}catch{}
+    if(NS&&NS.v===v)setTimeout(loop,60)};loop()}
+async function shotRead(file){const d=SCAN_D;try{const det=await zxLoad(),img=await createImageBitmap(file);let found=[];
+    for(const max of [2000,1200,3200]){const r=Math.min(1,max/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*r);cv.height=Math.round(img.height*r);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);found=await det.detect(cv);if(found.length)break}
+    img.close?.();if($('sc').hidden)return;
+    if(found.length)return scanDone(found[0].rawValue,d);toast('Aucun code lisible sur la photo : réessayez, code bien net et entier',1)}
+  catch(e){toast('Photo : '+(e.message||e),1)}}
+$('shot').onchange=()=>{const f=$('shot').files[0];$('shot').value='';if(f)shotRead(f)};
+// Met le moteur en cache pour le scan hors ligne (iPhone seulement)
+if(IOS&&navigator.serviceWorker)navigator.serviceWorker.ready.then(()=>{fetch('zxing-ios.js').catch(()=>{});fetch('zxing_reader.wasm').catch(()=>{})});
+
 async function scan(d){SCAN_D=d;$('sc').hidden=false;$('scn').textContent='';$('qr').innerHTML='';lastRead={c:'',n:0};
+  if(IOS){$('sc').classList.add('ios');if(NS){NS.stream.getTracks().forEach(t=>t.stop());NS=null}return scanIOS(d)}
   if('BarcodeDetector' in window){try{const sup=await BarcodeDetector.getSupportedFormats(),f=SCAN_FMT.filter(x=>sup.includes(x));if(f.length)return await scanNative(d,f)}
     catch(e){if(/NotAllowed|Permission|NotFound|NotReadable/i.test((e?.name||'')+(e?.message||''))){qrStop();return toast('Caméra indisponible : '+(e.message||e.name)+' (autorisation caméra et HTTPS requis)',1)}
       if(NS){NS.stream.getTracks().forEach(t=>t.stop());NS=null}$('qr').innerHTML=''}}
@@ -382,7 +447,7 @@ function onScan(code,t){code=String(code).trim();if(t==='stk')return stkAdd(code
 let debtOnly=false;
 function renderCli(){$('cdb').textContent=debtOnly?'👥 Tous les clients':'💳 Clients avec solde';const l=(debtOnly?clients.filter(c=>c.solde>0.0005).sort((a,b)=>b.solde-a.solde):clients).filter(c=>match((c.code||'')+' '+c.nom+' '+(c.telephone||'')+' '+(c.matricule_fiscal||''),$('cq').value)),d=clients.reduce((s,c)=>s+Number(c.solde),0);
   $('cc').textContent=`(${clients.length}) · crédits dus : ${fmt(d)}`;$('cls').innerHTML=clients.map(c=>`<option value="${esc(c.nom)}">`).join('');
-  $('cli').innerHTML=table(['Code','Nom','Solde','','Tél.'],l.slice(0,100).map(c=>`<tr><td class="mono">${esc(c.code)}</td><td><b>${esc(c.nom)}</b>${c.adresse?`<br><small>${esc(c.adresse)}</small>`:''}</td><td class="nw ${c.solde>0?'neg':'pr'}">${fmt(c.solde)}</td><td class="nw"><button class="btn g sm" data-act="reg" data-id="${c.id}">💰 Règlement</button> <button class="btn s sm" data-act="rel" data-id="${c.id}">📄 Relevé</button> <button class="btn s sm" data-act="editC" data-id="${c.id}">✏️</button> <button class="btn r sm adm" data-act="delC" data-id="${c.id}">🗑️</button></td><td class="nw">${esc(c.telephone)}</td></tr>`))}
+  const P=paginate('cli',l);$('cli').innerHTML=table(['Code','Nom','Solde','','Tél.'],P.rows.map(c=>`<tr><td class="mono">${esc(c.code)}</td><td><b>${esc(c.nom)}</b>${c.adresse?`<br><small>${esc(c.adresse)}</small>`:''}</td><td class="nw ${c.solde>0?'neg':'pr'}">${fmt(c.solde)}</td><td class="nw"><button class="btn g sm" data-act="reg" data-id="${c.id}">💰 Règlement</button> <button class="btn s sm" data-act="rel" data-id="${c.id}">📄 Relevé</button> <button class="btn s sm" data-act="editC" data-id="${c.id}">✏️</button> <button class="btn r sm adm" data-act="delC" data-id="${c.id}">🗑️</button></td><td class="nw">${esc(c.telephone)}</td></tr>`))+P.nav}
 function cinfo(){const n=norm($('cl').value.trim()),c=n&&clients.find(x=>norm(x.nom)===n);
   $('ci').innerHTML=c?`Client existant · solde : <b class="${c.solde>0?'neg':''}">${fmt(c.solde)}</b>`:n?'Nouveau client : il sera créé à la validation du BL.':''}
 const CF=[['code','Code'],['nom','Nom *'],['telephone','Téléphone'],['email','E-mail'],['matricule_fiscal','Matricule fiscal'],['adresse','Adresse']];
@@ -579,7 +644,7 @@ const A={logout:async()=>{if(QUEUE.length&&!confirm(QUEUE.length+' opération(s)
   edit:d=>formModal(articles.find(x=>x.id===d.id)),add:()=>formModal(),del:d=>del(d.id),
   addC:()=>cliModal(),jp,jx,jf,jt:()=>jtick(),jc,btpair,scan,scanx:()=>qrStop(),torch,camsw,raz:razStock,setsave:setSave,settest:setTest,rel:relOpen,rp:relRange,rpdf:()=>relPdf().save(relFile(relData())),rsend:relSend,rws:relWA,rwp:relShare,rtk:()=>relTick(),spick:d=>{stkPick(articles.find(x=>x.id===d.id));$('sq').value='';$('ddq').hidden=true;$('sq').focus()},gostk:()=>go('stk'),send:sendBL,sw:sendWA,sm:sendMail,sp:sendPdf,svalid:stkValid,sinc:d=>{SL[d.i].qte++;stkRender()},sdec:d=>{SL[d.i].qte=Math.max(0,SL[d.i].qte-1);stkRender()},srm:d=>{SL.splice(d.i,1);stkRender()},cdebt:()=>{debtOnly=!debtOnly;renderCli()},xl:d=>exportXlsx(d.t),bak:backup,rest:()=>$('fr').click(),imp:d=>{$('fi').dataset.t=d.t;$('fi').click()},
   delAll:async d=>{if(!confirm('Supprimer TOUS les '+d.t+' ? Cette action est définitive.'))return;const {error}=await sb.from(d.t).delete().not('id','is',null);if(error)return toast(error.message,1);toast('Supprimé');loadAll()},editC:d=>cliModal(clients.find(x=>x.id===d.id)),reg:d=>regModal(clients.find(x=>x.id===d.id)),delC:d=>delC(d.id),
-  tick:d=>tick(bls.find(c=>c.id===d.id)),editBL,delBL};
+  tick:d=>tick(bls.find(c=>c.id===d.id)),editBL,delBL,pg:pgGo,hp:histRange,shot:()=>$('shot').click(),kbhelp:()=>kbHelp()};
 document.addEventListener('click',e=>{if(!e.target.closest('.dd-wrap')){$('dda').hidden=true;$('ddq').hidden=true}
   const t=e.target.closest('[data-go],[data-act]');if(!t)return;if(t.dataset.go)return go(t.dataset.go);A[t.dataset.act]?.(t.dataset)});
 document.addEventListener('change',async e=>{const t=e.target;
@@ -587,13 +652,39 @@ document.addEventListener('change',async e=>{const t=e.target;
   if(t.dataset.p!==undefined){panier[t.dataset.p].prix=Math.max(0,parseFloat(t.value)||0);cart()}
   if(t.dataset.sq!==undefined){SL[t.dataset.sq].qte=Math.max(0,parseFloat(t.value)||0);stkRender()}
   if(t.id==='jd1'||t.id==='jd2')loadJournal();
+  if(t.id==='hd1'||t.id==='hd2'){PG.hist=1;renderHist()}
+  if(t.dataset.ps){try{localStorage['pg_'+t.dataset.ps]=t.value}catch{}PG[t.dataset.ps]=1;RENDER[t.dataset.ps]()}
   if(t.id==='rd1'||t.id==='rd2')renderRel();
   if(t.dataset.u){const {error}=await sb.from('profiles').update({role:t.value}).eq('id',t.dataset.u);toast(error?error.message:'Rôle mis à jour',!!error)}
   if(t.id==='fr'&&t.files[0]){await restore(t.files[0]);t.value=''}
   if(t.id==='fi'&&t.files[0]){try{await importFile(t.dataset.t,t.files[0])}catch(x){toast('Import : '+x.message,1)}t.value=''}});
 $('mok').onclick=async()=>{$('mok').disabled=true;try{await okFn()}finally{$('mok').disabled=false}};
 $('ov').onclick=e=>{if(e.target===$('ov'))closeModal()};addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-$('tsz').value=tfs();$('pw').value=pw();$('pm').value=pmode();$('pm').onchange=()=>{try{localStorage.pm=$('pm').value}catch{}};$('pw').onchange=()=>{try{localStorage.pw=$('pw').value}catch{}};$('tsz').onchange=()=>{try{localStorage.tsz=$('tsz').value}catch{}};$('hs').oninput=renderHist;$('as').oninput=renderArt;$('cq').oninput=renderCli;$('cl').oninput=cinfo;$('sq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(stkAdd($('sq').value,true)){$('sq').value='';$('ddq').hidden=true}}};$('sq').oninput=()=>sdd();document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&(t.dataset?.sq!==undefined||t.dataset?.q!==undefined)){e.preventDefault();(t.dataset.q!==undefined?$('aq'):$('sq')).focus()}});$('zoom').oninput=()=>camTrack()?.applyConstraints({advanced:[{zoom:+$('zoom').value}]})?.catch(()=>{});$('smode').onchange=stkRender;$('aq').onkeydown=e=>{if(e.key!=='Enter')return;const l=refFind($('aq').value);if(l.length===1){e.preventDefault();$('aq').value='';$('dda').hidden=true;pickA({id:l[0].id})}};$('aq').oninput=$('aq').onfocus=dd;
+$('tsz').value=tfs();$('pw').value=pw();$('pm').value=pmode();$('pm').onchange=()=>{try{localStorage.pm=$('pm').value}catch{}};$('pw').onchange=()=>{try{localStorage.pw=$('pw').value}catch{}};$('tsz').onchange=()=>{try{localStorage.tsz=$('tsz').value}catch{}};$('hs').oninput=()=>{PG.hist=1;renderHist()};$('as').oninput=()=>{PG.art=1;renderArt()};$('cq').oninput=()=>{PG.cli=1;renderCli()};$('cl').oninput=cinfo;$('sq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(stkAdd($('sq').value,true)){$('sq').value='';$('ddq').hidden=true}}};$('sq').oninput=()=>sdd();document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&(t.dataset?.sq!==undefined||t.dataset?.q!==undefined)){e.preventDefault();(t.dataset.q!==undefined?$('aq'):$('sq')).focus()}});$('zoom').oninput=()=>{if(IOS)try{localStorage.zoomios=$('zoom').value}catch{}camTrack()?.applyConstraints({advanced:[{zoom:+$('zoom').value}]})?.catch(()=>{})};$('smode').onchange=stkRender;$('aq').onkeydown=e=>{if(e.key!=='Enter')return;const l=refFind($('aq').value);if(l.length===1){e.preventDefault();$('aq').value='';$('dda').hidden=true;pickA({id:l[0].id})}};$('aq').oninput=$('aq').onfocus=dd;
+// ── Raccourcis clavier (PC avec souris et clavier uniquement) ──
+const PC=matchMedia('(pointer:fine)').matches,curPage=()=>document.querySelector('.page.on')?.id.slice(2);
+function kbHelp(){modal('Raccourcis clavier',table(['Touche','Action'],[['Alt + 1 … 7','Changer d’onglet'],['F2','Nouvelle vente : chercher un article'],['F4','Saisir le client'],['F9','Valider le BL ou l’entrée de stock'],['↑ ↓ puis Entrée','Choisir un article dans la liste'],['Entrée','Après une quantité : retour à la recherche. Dans une fenêtre : valider'],['/','Aller au champ de recherche'],['← → ou Page ↑ ↓','Page précédente / suivante'],['Échap','Fermer'],['?','Cette aide']].map(([k,a])=>`<tr><td class="nw"><b>${k}</b></td><td>${a}</td></tr>`)),closeModal);$('mok').hidden=true}
+if(PC)document.addEventListener('keydown',e=>{
+  if($('app').hidden||!$('sc').hidden||e.isComposing)return;
+  const t=e.target,typing=/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName),stop=()=>{e.preventDefault();e.stopPropagation()};
+  if(!$('ov').hidden){if(e.key==='Enter'&&t.tagName==='INPUT'&&!$('mok').hidden){stop();if(!e.repeat)$('mok').click()}return}
+  const list=t.id==='aq'?$('dda'):t.id==='sq'?$('ddq'):null;
+  if(list&&!list.hidden){const it=[...list.querySelectorAll('.di[data-act]')],i=it.findIndex(x=>x.classList.contains('sel'));
+    if((e.key==='ArrowDown'||e.key==='ArrowUp')&&it.length){stop();const n=e.key==='ArrowDown'?(i+1)%it.length:(i<=0?it.length:i)-1;it[i]?.classList.remove('sel');it[n].classList.add('sel');it[n].scrollIntoView({block:'nearest'});return}
+    if(e.key==='Enter'&&i>=0){stop();return it[i].click()}
+    if(e.key==='Escape'){list.hidden=true;return}}
+  if(e.ctrlKey||e.metaKey)return;
+  const p=curPage();
+  if(e.altKey){const m=/^(?:Digit|Numpad)([1-9])$/.exec(e.code);if(m){const b=[...document.querySelectorAll('.nb[data-go]')].filter(x=>x.offsetParent)[m[1]-1];if(b){stop();go(b.dataset.go)}}return}
+  if(e.key==='F2'){stop();go('cmd');$('aq').focus();return}
+  if(e.key==='F4'){stop();go('cmd');$('cl').focus();return}
+  if(e.key==='F9'){stop();if(e.repeat)return;t.blur?.();const b=p==='cmd'?$('vbtn'):p==='stk'?$('sbtn'):null;if(b&&!b.disabled)b.click();return}
+  if(typing)return;
+  if(e.key==='/'){const i=$({cmd:'aq',hist:'hs',art:'as',cli:'cq',stk:'sq'}[p]);if(i){stop();i.focus()}return}
+  if(e.key==='?'){stop();return kbHelp()}
+  const k={hist:'hist',art:'art',cli:'cli'}[p],d={ArrowLeft:'prev',PageUp:'prev',ArrowRight:'next',PageDown:'next'}[e.key];
+  if(k&&d){stop();pgGo({k,d})}
+},true);
 addEventListener('online',async()=>{NET=true;netUI();const n=await syncQueue();if(n&&!QUEUE.length)loadAll()});
 addEventListener('offline',()=>{NET=false;netUI()});
 setInterval(async()=>{if(QUEUE.length&&navigator.onLine){const n=await syncQueue();if(n&&!QUEUE.length)loadAll()}},60000);
