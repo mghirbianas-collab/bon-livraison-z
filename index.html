@@ -42,6 +42,15 @@ input,textarea,select{width:100%;padding:8px 10px;border:1.5px solid #e0e5ea;bor
 .pg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-top:10px;font-size:12px;color:#567}.pg select{width:auto;padding:4px 6px}.pg span{white-space:nowrap}
 .di.sel{background:#d1fae5}
 #kbh{display:none}@media (pointer:fine){#kbh{display:inline-block}}
+/* iPhone / iPad uniquement : 16px évite le zoom automatique de Safari à la saisie */
+html.ios{-webkit-text-size-adjust:100%}
+html.ios input,html.ios select,html.ios textarea{font-size:16px}
+html.ios .bar label input[type=date]{width:140px!important;min-height:38px}
+html.ios .bar>input{flex:1;min-width:0}
+html.ios .topnav{height:calc(52px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+html.ios .page{padding:10px max(8px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+html.ios .card{padding:10px}
+html.ios .pi input{width:58px}html.ios .pi input.pp{width:84px}
 #sc.ios .modal{max-height:92vh;max-height:92dvh;padding:12px}
 #sc.ios #qr{height:36vh;height:36dvh;min-height:170px;max-height:340px}
 #sc.ios video{width:100%;height:100%;object-fit:cover;display:block}
@@ -78,7 +87,7 @@ input,textarea,select{width:100%;padding:8px 10px;border:1.5px solid #e0e5ea;bor
 <div id="hsum" class="mut" style="padding:0 0 8px"></div><div id="hist"></div></div></div>
 
 <div id="p_art" class="page"><div class="card"><div class="bar"><h3>📦 Articles <small id="ac"></small></h3><input id="as" placeholder="🔍 Réf. ou désignation…" style="width:200px"><button class="btn s sm" data-act="scan" data-t="as" title="Scanner un code">📷</button>
-<button class="btn s sm adm" data-act="gostk">📲 Entrée de stock</button><button class="btn s sm" data-act="xl" data-t="articles">📤 Excel</button><button class="btn s sm adm" data-act="imp" data-t="articles">📥 Importer</button><button class="btn g sm adm" data-act="add">➕ Nouveau</button></div><div id="art"></div><div class="adm" style="margin-top:12px"><button class="btn r sm" data-act="delAll" data-t="articles">🗑️ Supprimer tous les articles</button></div></div></div>
+<button class="btn s sm adm" data-act="gostk">📲 Entrée de stock</button><button class="btn s sm" data-act="xl" data-t="articles">📤 Excel</button><button class="btn s sm adm" data-act="imp" data-t="articles">📥 Importer</button><button class="btn g sm adm" data-act="add">➕ Nouveau</button></div><div id="art"></div></div></div>
 <div id="p_rel" class="page"><div class="card"><div class="bar"><h3 id="rt">📄 Relevé client</h3><button class="btn s sm" data-go="cli">← Clients</button></div>
 <div class="bar"><label>Du <input type="date" id="rd1" style="width:150px"></label><label>Au <input type="date" id="rd2" style="width:150px"></label>
 <button class="btn s sm" data-act="rp" data-d="all">Tout</button><button class="btn s sm" data-act="rp" data-d="m">Ce mois</button><button class="btn s sm" data-act="rp" data-d="30">30 jours</button><button class="btn s sm" data-act="rp" data-d="y">Cette année</button></div>
@@ -99,8 +108,8 @@ input,textarea,select{width:100%;padding:8px 10px;border:1.5px solid #e0e5ea;bor
 <div class="fg"><label>Titre du ticket</label><input id="set_t" placeholder="BON DE LIVRAISON"><div class="bar" style="margin:6px 0 0"><select id="st_s" style="width:auto"><option value="p">Taille : petite</option><option value="n">Taille : normale</option><option value="g">Taille : grande</option><option value="t">Taille : très grande</option></select><select id="st_a" style="width:auto"><option value="l">Position : à gauche</option><option value="c">Position : au centre</option><option value="r">Position : à droite</option></select></div></div>
 <div class="fg"><label>Pied de ticket (bas du ticket)</label><textarea id="set_f" rows="3"></textarea><div class="bar" style="margin:6px 0 0"><select id="sf_s" style="width:auto"><option value="p">Taille : petite</option><option value="n">Taille : normale</option><option value="g">Taille : grande</option><option value="t">Taille : très grande</option></select><select id="sf_a" style="width:auto"><option value="l">Position : à gauche</option><option value="c">Position : au centre</option><option value="r">Position : à droite</option></select></div></div>
 <div class="bar"><button class="btn g" data-act="setsave">💾 Enregistrer</button><button class="btn s" data-act="settest">🖨️ Ticket test</button></div></div>
-<div class="card"><h3>🧹 Remise à zéro des stocks</h3><p class="mut">Remet le stock de tous les articles à 0. Votre mot de passe de connexion est demandé, et une sauvegarde est téléchargée automatiquement avant.</p><button class="btn r" data-act="raz">🧹 Remettre tous les stocks à zéro</button></div><div class="card"><h3>🔑 Utilisateurs et rôles</h3><p class="mut">Créez les comptes dans Supabase (Authentication > Users) : ils apparaissent ici avec le rôle « Utilisateur ».</p><div id="usr"></div></div></div>
-<div id="p_cli" class="page"><div class="card"><div class="bar"><h3>👥 Clients <small id="cc"></small></h3><input id="cq" placeholder="🔍 Nom, code, tél., matricule…" style="width:200px"><button class="btn s sm" data-act="scan" data-t="cq" title="Scanner un code">📷</button><button class="btn s sm" id="cdb" data-act="cdebt">💳 Clients avec solde</button><button class="btn s sm" data-act="xl" data-t="clients">📤 Excel</button><button class="btn s sm" data-act="imp" data-t="clients">📥 Importer</button><button class="btn g sm" data-act="addC">➕ Nouveau</button></div><div id="cli"></div><div class="adm" style="margin-top:12px"><button class="btn r sm" data-act="delAll" data-t="clients">🗑️ Supprimer tous les clients</button></div></div></div>
+<div class="card"><h3>🧹 Remise à zéro des stocks</h3><p class="mut">Remet le stock de tous les articles à 0. Votre mot de passe de connexion est demandé, et une sauvegarde est téléchargée automatiquement avant.</p><button class="btn r" data-act="raz">🧹 Remettre tous les stocks à zéro</button></div><div class="card"><h3>⚠️ Suppressions définitives</h3><p class="mut">Faites une sauvegarde avant toute suppression.</p><div class="bar"><button class="btn r" data-act="delAll" data-t="articles">🗑️ Supprimer tous les articles</button><button class="btn r" data-act="delAll" data-t="clients">🗑️ Supprimer tous les clients</button><button class="btn r" data-act="delAllBL">🗑️ Supprimer tous les BL</button></div></div><div class="card"><h3>🔑 Utilisateurs et rôles</h3><p class="mut">Créez les comptes dans Supabase (Authentication > Users) : ils apparaissent ici avec le rôle « Utilisateur ».</p><div id="usr"></div></div></div>
+<div id="p_cli" class="page"><div class="card"><div class="bar"><h3>👥 Clients <small id="cc"></small></h3><input id="cq" placeholder="🔍 Nom, code, tél., matricule…" style="width:200px"><button class="btn s sm" data-act="scan" data-t="cq" title="Scanner un code">📷</button><button class="btn s sm" id="cdb" data-act="cdebt">💳 Clients avec solde</button><button class="btn s sm" data-act="xl" data-t="clients">📤 Excel</button><button class="btn s sm" data-act="imp" data-t="clients">📥 Importer</button><button class="btn g sm" data-act="addC">➕ Nouveau</button></div><div id="cli"></div></div></div>
 <input type="file" id="fi" accept=".xlsx,.xls,.csv" hidden><input type="file" id="fr" accept=".json,application/json" hidden>
 </div>
 
@@ -116,6 +125,8 @@ const SUPABASE_URL='https://qdsxoufmftkqtpovvkjp.supabase.co', SUPABASE_KEY='eyJ
 const FOOTER='© Anas MGHIRBI — Tél : 98754193';
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{global:{fetch:(u,o={})=>fetch(u,o.signal?o:{...o,signal:AbortSignal.timeout(15000)})}});
 const $=id=>document.getElementById(id);
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(IOS){document.documentElement.classList.add('ios');document.querySelector('meta[name=viewport]').content='width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover'}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const match=(t,q)=>{t=norm(t);return norm(q).split(/\s+/).filter(Boolean).every(w=>t.includes(w))};
@@ -163,7 +174,7 @@ async function start(u){
   me=data||await IDB.get('me').catch(()=>null)||{id:u.id,nom:u.email,role:'user'};if(data){IDB.set('me',me).catch(()=>{});IDB.set('user',{id:u.id,email:u.email}).catch(()=>{})}
   QUEUE=(await IDB.get('queue').catch(()=>null))||[];
   $('login').hidden=true;$('app').hidden=false;document.body.classList.toggle('admin',isAdmin());
-  $('who').textContent=me.nom+(isAdmin()?' · admin':' · utilisateur')+' · v11';btRestore();go('cmd');cart();await loadAll()}
+  $('who').textContent=me.nom+(isAdmin()?' · admin':' · utilisateur')+' · v12';btRestore();go('cmd');cart();await loadAll()}
 (async()=>{let r={};try{r=await sb.auth.getSession()}catch(e){r={error:e}}
   if(r.data?.session)return start(r.data.session.user);
   const u=await IDB.get('user').catch(()=>null);if(u&&(!navigator.onLine||isNet(r.error)))start(u)})();
@@ -205,13 +216,15 @@ function histRange(d){const n=new Date(),a=$('hd1'),b=$('hd2');if(d.d==='all')a.
 function dd(){const l=articles.filter(x=>match((x.reference||'')+' '+x.designation,$('aq').value)).slice(0,40);
   $('dda').innerHTML=l.map(x=>`<div class="di" data-act="pickA" data-id="${x.id}"><span><b>${esc(x.designation)}</b><br><small>${esc(x.reference)} · stock ${stk(x)}</small></span><span class="pr">${fmt(x.prix_vente)}</span></div>`).join('')||'<div class="di">Aucun résultat</div>';$('dda').hidden=false}
 const dispo=p=>(articles.find(a=>a.id===p.id)?.stock||0)+(old[p.id]||0);
+function iosNum(id){if(IOS)$(id).querySelectorAll('input[type=number]').forEach(x=>{x.type='text';x.inputMode='decimal'})}
 function cart(){
-  $('cart').innerHTML=panier.map((p,i)=>`<div class="pi"><div class="pn"><b>${esc(p.designation)}</b><small>${esc(p.reference)} · <span class="${p.qte>dispo(p)?'neg':''}">stock ${r3(dispo(p))}</span></small></div><button class="q" data-act="dec" data-i="${i}">−</button><input type="number" min="0.001" step="any" value="${p.qte}" data-q="${i}"><button class="q" data-act="inc" data-i="${i}">+</button><input class="pp" type="number" step="0.001" value="${p.prix}" data-p="${i}"><span class="pr">${fmt(p.prix*p.qte)}</span><button class="btn r sm" data-act="rm" data-i="${i}">✕</button></div>`).join('');
+  $('cart').innerHTML=panier.map((p,i)=>`<div class="pi"><div class="pn"><b>${esc(p.designation)}</b><small>${esc(p.reference)} · <span class="${p.qte>dispo(p)?'neg':''}">stock ${r3(dispo(p))}</span></small></div><button class="q" data-act="dec" data-i="${i}">−</button><input type="number" min="0.001" step="any" value="${p.qte}" data-q="${i}"><button class="q" data-act="inc" data-i="${i}">+</button><input class="pp" type="number" step="0.001" value="${p.prix}" data-p="${i}"><span class="pr">${fmt(p.prix*p.qte)}</span><button class="btn r sm" data-act="rm" data-i="${i}">✕</button></div>`).join('');iosNum('cart');
   const t=panier.reduce((s,p)=>s+p.prix*p.qte,0),m=panier.reduce((s,p)=>s+(p.prix-p.pa)*p.qte,0);
   $('total').textContent=fmt(t);$('ttop').textContent='Total : '+fmt(t);$('mg').textContent='Marge : '+fmt(m);$('vbtn').disabled=!panier.length;
   $('vbtn').textContent=editId?'💾 Enregistrer la modification':'✅ Valider et imprimer le ticket';
   $('eb').hidden=!editId;if(editId)$('et').textContent='✏️ Modification du '+bls.find(b=>b.id===editId)?.numero}
-function addLine(a){const p=panier.find(x=>x.id===a.id);if(p)p.qte++;else panier.unshift({id:a.id,reference:a.reference||'',designation:a.designation,prix:Number(a.prix_vente),pa:Number(a.prix_achat),qte:1});cart();setTimeout(()=>{const el=document.querySelector('[data-q="'+panier.findIndex(x=>x.id===a.id)+'"]');if(el){el.focus();el.select()}},60)}
+function addLine(a){const p=panier.find(x=>x.id===a.id);if(p)p.qte++;else panier.unshift({id:a.id,reference:a.reference||'',designation:a.designation,prix:Number(a.prix_vente),pa:Number(a.prix_achat),qte:1});cart();qtyFocus(()=>document.querySelector('[data-q="'+panier.findIndex(x=>x.id===a.id)+'"]'))}
+function qtyFocus(find){const f=()=>{const el=find();if(!el)return;el.focus();el.select();if(IOS)el.scrollIntoView({block:'center'})};if(IOS)f();else setTimeout(f,60)}
 function pickA(d){$('aq').value='';$('dda').hidden=true;addLine(articles.find(x=>x.id===d.id))}
 function reset(){panier=[];editId=null;old={};$('cl').value='';$('mp').value='especes';$('notes').value='';cinfo();cart()}
 async function valider(){
@@ -390,7 +403,6 @@ async function scanLib(d){if(!window.Html5Qrcode){qrStop();return toast("Scanner
     .catch(()=>QR?go({fps:10,qrbox:{width:250,height:170}}):null).then(()=>setTimeout(camTools,500))
     .catch(e=>{qrStop();toast('Caméra indisponible : '+(e?.message||e)+' (HTTPS et autorisation caméra requis)',1)})}
 // ── iPhone / iPad uniquement : moteur ZXing-C++ (Safari n'a pas de lecteur de codes-barres intégré) ──
-const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let ZX=null,scanSeq=0;
 function zxLoad(){return ZX||(ZX=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='zxing-ios.js';
   s.onload=()=>{const Z=window.BarcodeDetectionAPI;Z.prepareZXingModule({overrides:{locateFile:(f,pre)=>f.endsWith('.wasm')?new URL('zxing_reader.wasm',location.href).href:pre+f}});ok(new Z.BarcodeDetector({formats:SCAN_FMT}))};
@@ -527,7 +539,7 @@ const beep=()=>{try{const a=new (window.AudioContext||window.webkitAudioContext)
 const refFind=code=>{const n=norm(code).trim();if(!n)return [];const ex=articles.filter(x=>norm(x.reference).trim()===n);return ex.length?ex:articles.filter(x=>norm(x.reference).includes(n))};
 function stkPick(a){let l=SL.find(x=>x.id===a.id);const had=!!l;if(!l){l={id:a.id,reference:a.reference,designation:a.designation,qte:1};SL.unshift(l)}
   beep();navigator.vibrate?.(40);stkRender();toast(had?'Déjà dans la liste : modifiez la quantité':'Ajouté : '+a.designation+' — saisissez la quantité');
-  setTimeout(()=>{const el=document.querySelector('[data-sq="'+SL.indexOf(l)+'"]');if(el){el.focus();el.select()}},60)}
+  qtyFocus(()=>document.querySelector('[data-sq="'+SL.indexOf(l)+'"]'))}
 function sdd(list){const q=$('sq').value.trim(),l=list||(q?articles.filter(x=>match((x.reference||'')+' '+x.designation,q)).slice(0,40):[]);
   $('ddq').innerHTML=l.map(x=>`<div class="di" data-act="spick" data-id="${x.id}"><span><b>${esc(x.designation)}</b><br><small>${esc(x.reference)} · stock ${stk(x)}</small></span></div>`).join('');$('ddq').hidden=!l.length}
 function stkAdd(code,ask){code=String(code||'').trim();if(!code)return false;let l=refFind(code);
@@ -537,7 +549,7 @@ function stkAdd(code,ask){code=String(code||'').trim();if(!code)return false;let
   beep();navigator.vibrate?.([80,60,80]);if(ask&&confirm('Code inconnu : '+code+'\nCréer un nouvel article avec ce code ?'))formModal(null,{reference:code});else toast('Code inconnu : '+code,1);return false}
 function stkRender(){const inv=$('smode').value==='inventaire';
   $('slines').innerHTML=SL.map((l,i)=>{const cur=Number(articles.find(x=>x.id===l.id)?.stock||0);
-    return `<div class="pi"><div class="pn"><b>${esc(l.designation)}</b><small>${esc(l.reference)} · stock ${r3(cur)} → <b>${r3(inv?l.qte:cur+l.qte)}</b></small></div><button class="q" data-act="sdec" data-i="${i}">−</button><input type="number" step="any" value="${l.qte}" data-sq="${i}"><button class="q" data-act="sinc" data-i="${i}">+</button><button class="btn r sm" data-act="srm" data-i="${i}">✕</button></div>`}).join('');
+    return `<div class="pi"><div class="pn"><b>${esc(l.designation)}</b><small>${esc(l.reference)} · stock ${r3(cur)} → <b>${r3(inv?l.qte:cur+l.qte)}</b></small></div><button class="q" data-act="sdec" data-i="${i}">−</button><input type="number" step="any" value="${l.qte}" data-sq="${i}"><button class="q" data-act="sinc" data-i="${i}">+</button><button class="btn r sm" data-act="srm" data-i="${i}">✕</button></div>`}).join('');iosNum('slines');
   $('stl').textContent=SL.length+' article(s) · '+r3(S(SL,l=>l.qte))+' unité(s)';$('sbtn').disabled=!SL.length;$('sbtn').textContent=inv?'✅ Valider l\'inventaire (remplace le stock)':'✅ Valider l\'entrée en stock'}
 async function stkValid(){const inv=$('smode').value==='inventaire';
   if(!confirm(inv?'Remplacer le stock de '+SL.length+' article(s) par les quantités saisies ?':'Ajouter ces quantités au stock de '+SL.length+' article(s) ?'))return;
@@ -557,6 +569,21 @@ function razStock(){
     if(!confirm('Dernière confirmation : remettre TOUS les stocks à zéro ?'))return;
     if(!await backup())return toast('Sauvegarde impossible : remise à zéro annulée',1);
     try{const n=await rd(sb.rpc('remise_a_zero_stock',{p:{vendeur:me.nom}}));closeModal();toast('Stocks remis à zéro ('+n+' article(s) modifié(s))');loadAll()}catch(e){toast(e.message,1)}})}
+
+function delAllBL(){
+  if(!isAdmin())return toast("Réservé à l'administrateur",1);
+  if(QUEUE.length)return toast("Synchronisez d'abord les opérations en attente",1);
+  modal('Supprimer tous les BL','<p class="neg">⚠️ TOUS les bons de livraison seront supprimés et le stock sera restitué. Les règlements des clients sont conservés (leurs soldes peuvent devenir négatifs). Une sauvegarde sera téléchargée avant.</p><div class="fg"><label>Mot de passe de votre compte</label><input id="db_pw" type="password" autocomplete="current-password"></div><p class="mut" id="db_n"></p>',async()=>{
+    const pw=$('db_pw').value;if(!pw)return toast('Saisissez votre mot de passe',1);if(!navigator.onLine)return toast('Connexion internet requise',1);
+    const em=(await sb.auth.getUser()).data?.user?.email;if(!em)return toast('Session introuvable : reconnectez-vous',1);
+    const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)return toast('Mot de passe incorrect',1);
+    if(!confirm('Dernière confirmation : supprimer TOUS les BL ?'))return;
+    if(!await backup())return toast('Sauvegarde impossible : suppression annulée',1);
+    let n=0,l=[];
+    try{l=await all('bl','created_at');for(const b of l){await rd(sb.rpc('supprimer_bl',{p_id:b.id}));n++;const e=$('db_n');if(e)e.textContent='Suppression : '+n+' / '+l.length}
+      closeModal();toast(n+' BL supprimé(s), stock restitué')}
+    catch(e){toast('Arrêt après '+n+' BL sur '+l.length+' : '+(e.message||e),1)}
+    await loadAll()})}
 
 // ── En-tête / pied de ticket, relevé client ──
 
@@ -642,15 +669,15 @@ const A={logout:async()=>{if(QUEUE.length&&!confirm(QUEUE.length+' opération(s)
   sync:async()=>{if(QUEUE.length){const n=await syncQueue();if(n&&!QUEUE.length)loadAll()}else loadAll()},refresh:async()=>{await loadAll();toast('Actualisé')},close:closeModal,
   pickA,inc:d=>{panier[d.i].qte++;cart()},dec:d=>{if(--panier[d.i].qte<=0)panier.splice(d.i,1);cart()},rm:d=>{panier.splice(d.i,1);cart()},valider,cancel:reset,
   edit:d=>formModal(articles.find(x=>x.id===d.id)),add:()=>formModal(),del:d=>del(d.id),
-  addC:()=>cliModal(),jp,jx,jf,jt:()=>jtick(),jc,btpair,scan,scanx:()=>qrStop(),torch,camsw,raz:razStock,setsave:setSave,settest:setTest,rel:relOpen,rp:relRange,rpdf:()=>relPdf().save(relFile(relData())),rsend:relSend,rws:relWA,rwp:relShare,rtk:()=>relTick(),spick:d=>{stkPick(articles.find(x=>x.id===d.id));$('sq').value='';$('ddq').hidden=true;$('sq').focus()},gostk:()=>go('stk'),send:sendBL,sw:sendWA,sm:sendMail,sp:sendPdf,svalid:stkValid,sinc:d=>{SL[d.i].qte++;stkRender()},sdec:d=>{SL[d.i].qte=Math.max(0,SL[d.i].qte-1);stkRender()},srm:d=>{SL.splice(d.i,1);stkRender()},cdebt:()=>{debtOnly=!debtOnly;renderCli()},xl:d=>exportXlsx(d.t),bak:backup,rest:()=>$('fr').click(),imp:d=>{$('fi').dataset.t=d.t;$('fi').click()},
+  addC:()=>cliModal(),jp,jx,jf,jt:()=>jtick(),jc,btpair,scan,scanx:()=>qrStop(),torch,camsw,raz:razStock,setsave:setSave,settest:setTest,rel:relOpen,rp:relRange,rpdf:()=>relPdf().save(relFile(relData())),rsend:relSend,rws:relWA,rwp:relShare,rtk:()=>relTick(),spick:d=>{stkPick(articles.find(x=>x.id===d.id));$('sq').value='';$('ddq').hidden=true;if(!IOS)$('sq').focus()},gostk:()=>go('stk'),send:sendBL,sw:sendWA,sm:sendMail,sp:sendPdf,svalid:stkValid,sinc:d=>{SL[d.i].qte++;stkRender()},sdec:d=>{SL[d.i].qte=Math.max(0,SL[d.i].qte-1);stkRender()},srm:d=>{SL.splice(d.i,1);stkRender()},cdebt:()=>{debtOnly=!debtOnly;renderCli()},xl:d=>exportXlsx(d.t),bak:backup,rest:()=>$('fr').click(),imp:d=>{$('fi').dataset.t=d.t;$('fi').click()},
   delAll:async d=>{if(!confirm('Supprimer TOUS les '+d.t+' ? Cette action est définitive.'))return;const {error}=await sb.from(d.t).delete().not('id','is',null);if(error)return toast(error.message,1);toast('Supprimé');loadAll()},editC:d=>cliModal(clients.find(x=>x.id===d.id)),reg:d=>regModal(clients.find(x=>x.id===d.id)),delC:d=>delC(d.id),
-  tick:d=>tick(bls.find(c=>c.id===d.id)),editBL,delBL,pg:pgGo,hp:histRange,shot:()=>$('shot').click(),kbhelp:()=>kbHelp()};
+  tick:d=>tick(bls.find(c=>c.id===d.id)),editBL,delBL,pg:pgGo,hp:histRange,shot:()=>$('shot').click(),kbhelp:()=>kbHelp(),delAllBL};
 document.addEventListener('click',e=>{if(!e.target.closest('.dd-wrap')){$('dda').hidden=true;$('ddq').hidden=true}
   const t=e.target.closest('[data-go],[data-act]');if(!t)return;if(t.dataset.go)return go(t.dataset.go);A[t.dataset.act]?.(t.dataset)});
 document.addEventListener('change',async e=>{const t=e.target;
-  if(t.dataset.q!==undefined){panier[t.dataset.q].qte=Math.max(.001,parseFloat(t.value)||1);cart()}
-  if(t.dataset.p!==undefined){panier[t.dataset.p].prix=Math.max(0,parseFloat(t.value)||0);cart()}
-  if(t.dataset.sq!==undefined){SL[t.dataset.sq].qte=Math.max(0,parseFloat(t.value)||0);stkRender()}
+  if(t.dataset.q!==undefined){panier[t.dataset.q].qte=Math.max(.001,num(t.value)||1);cart()}
+  if(t.dataset.p!==undefined){panier[t.dataset.p].prix=Math.max(0,num(t.value));cart()}
+  if(t.dataset.sq!==undefined){SL[t.dataset.sq].qte=Math.max(0,num(t.value));stkRender()}
   if(t.id==='jd1'||t.id==='jd2')loadJournal();
   if(t.id==='hd1'||t.id==='hd2'){PG.hist=1;renderHist()}
   if(t.dataset.ps){try{localStorage['pg_'+t.dataset.ps]=t.value}catch{}PG[t.dataset.ps]=1;RENDER[t.dataset.ps]()}
